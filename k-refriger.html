@@ -7,15 +7,15 @@
 <meta name="description" content="영수증 사진으로 냉장고 재고를 관리하고 유통기한을 텔레그램으로 알려 주는 팀 프로젝트. 알림 담당 아델 마흐디에.">
 <meta property="og:title" content="K-Refriger | 아델 마흐디에">
 <meta property="og:description" content="영수증 사진으로 냉장고 재고를 관리하고 유통기한을 텔레그램으로 알려 주는 팀 프로젝트">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='2' width='20' height='28' rx='4' fill='%230b5d57'/><path d='M6 13h20M11 7v3M11 17v5' stroke='%23ffe14d' stroke-width='2.5'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='2' width='20' height='28' rx='4' fill='%23a63d5e'/><path d='M6 13h20M11 7v3M11 17v5' stroke='%23ffc9d6' stroke-width='2.5'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
-  --bg:#eef4f3; --shelf:#fff; --ink:#10211d; --soft:#48605a; --line:#c9d8d5;
-  --door:#0b5d57; --door-deep:#07413d; --label:#ffe14d; --red:#c62b22; --orange:#a85400;
+  --bg:#fffafb; --shelf:#fff; --ink:#2b1019; --soft:#6e4a56; --line:#e8cfd6;
+  --door:#a63d5e; --door-deep:#872c49; --blush:#fae3e9; --code:#f8ecef; --label:#ffc9d6; --red:#c62b22; --orange:#a85400;
   --display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
   --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --mono:"IBM Plex Mono",Consolas,monospace;
@@ -40,14 +40,13 @@ code{font-family:var(--mono);font-size:.88em}
 .top nav a{color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;padding:14px 0}
 .top nav a:hover{text-decoration:underline}
 
-.hero{background:var(--door);color:#fff;padding:56px 0 64px}
+.hero{background:var(--blush);color:var(--ink);padding:56px 0 64px}
 .hero h1{font:400 clamp(52px,10vw,112px)/1 var(--display)}
 .hero .lead{font-size:clamp(18px,2.2vw,22px);line-height:1.65;max-width:34em;margin-top:18px}
-.hero .who{margin-top:14px;color:#cfe5e2}
+.hero .who{margin-top:14px;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-block;padding:11px 20px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--label);color:var(--ink)}
-.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #8fbdb8}
-.hero a:focus-visible{outline-color:#fff}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--door);color:#fff}
+.btn.alt{background:none;color:var(--door);box-shadow:inset 0 0 0 2px var(--door)}
 
 .demo{margin-top:48px;background:var(--shelf);color:var(--ink);border-radius:10px;overflow:hidden}
 .demo-head{padding:22px 24px 18px;border-bottom:1px solid var(--line)}
@@ -62,8 +61,8 @@ code{font-family:var(--mono);font-size:.88em}
 .shelf b{font-size:18px}
 .shelf time{font:400 14px var(--mono);color:var(--soft)}
 .shelf .st{font-weight:700;font-size:14px;text-align:right}
-.st.red{color:var(--red)} .st.orange{color:var(--orange)} .st.gone,.st.skip{color:var(--soft)} .st.ok{color:var(--door)}
-.chat{background:#d5e6e3;padding:22px 24px;display:flex;align-items:flex-start}
+.st.red{color:var(--red)} .st.orange{color:var(--orange)} .st.gone,.st.skip{color:var(--soft)} .st.ok{color:#2f6b4f}
+.chat{background:#f3dbe2;padding:22px 24px;display:flex;align-items:flex-start}
 .bubble{background:#fff;border-radius:4px 14px 14px 14px;padding:14px 16px;font-size:15px;line-height:1.65;width:100%;min-height:290px;white-space:pre-wrap}
 
 section{padding:76px 0 0}
@@ -79,8 +78,8 @@ section .intro{margin-top:14px;max-width:40em;color:var(--soft)}
 
 .split{display:grid;grid-template-columns:11fr 9fr;gap:28px;margin-top:30px}
 .split>*{min-width:0}
-pre{margin:14px 0 0;background:var(--door-deep);color:#e9f5f3;padding:18px 20px;border-radius:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#5d8f89 transparent;font:400 14px/1.7 var(--mono)}
-pre .c{color:#a9cbc6}
+pre{margin:14px 0 0;background:var(--code);color:var(--ink);padding:18px 20px;border-radius:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#cf9aac transparent;font:400 14px/1.7 var(--mono)}
+pre .c{color:#7d5461}
 .points{margin-top:36px}
 .point{display:grid;grid-template-columns:5fr 7fr;gap:14px 40px;padding:30px 0;border-top:1px solid var(--line)}
 .point>*{min-width:0}
