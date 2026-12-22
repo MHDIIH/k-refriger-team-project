@@ -1,7 +1,9 @@
 # 🧊 K-Refriger — 스마트 냉장고 재고 관리 & AI 레시피 추천
 
 > 창공설 1조 팀 프로젝트 소개 (담당: 팀원 D — 알림 & PM, 마흐디에)
-> 팀 저장소: https://github.com/rlaalsdb07/k_refrigerator
+>
+> 팀 저장소: https://github.com/rlaalsdb07/k_refrigerator  
+> 홈페이지: https://mhdiih.github.io/k-refriger-team-project/
 
 ---
 

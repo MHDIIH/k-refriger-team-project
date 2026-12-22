@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아델 마흐디에 | 프로젝트</title>
+<meta name="description" content="아델 마흐디에의 프로젝트: K-Refriger, Game Hub 가위바위보, 날씨 리포트, 소수 찾기.">
+<meta property="og:title" content="아델 마흐디에 | 프로젝트">
+<meta property="og:description" content="K-Refriger, Game Hub 가위바위보, 날씨 리포트, 소수 찾기">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='2' width='20' height='28' rx='4' fill='%230b5d57'/><path d='M6 13h20M11 7v3M11 17v5' stroke='%23ffe14d' stroke-width='2.5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eef4f3; --shelf:#fff; --ink:#10211d; --soft:#48605a; --line:#c9d8d5;
+  --door:#0b5d57; --door-deep:#07413d; --label:#ffe14d;
+  --display:"Black Han Sans","IBM Plex Sans KR",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 var(--body);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--door);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid var(--door);outline-offset:3px}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+code{font-family:var(--mono);font-size:.88em}
+
+.hero{background:var(--door);color:#fff;padding:64px 0 60px}
+.hero h1{font:400 clamp(46px,9vw,100px)/1.05 var(--display)}
+.hero p{font-size:clamp(18px,2.2vw,22px);line-height:1.65;max-width:32em;margin-top:18px}
+.hero a:focus-visible{outline-color:#fff}
+.index{list-style:none;padding:0;margin-top:40px;border-top:1px solid #5d8f89}
+.index a{display:grid;grid-template-columns:1fr auto 110px;gap:20px;align-items:baseline;padding:13px 0;border-bottom:1px solid #5d8f89;color:#fff;text-decoration:none}
+.index a:hover b{text-decoration:underline;text-underline-offset:4px}
+.index b{font-size:20px}
+.index span{color:#cfe5e2;font-size:15px}
+.index .when{font-family:var(--mono);text-align:right}
+
+.project{padding:68px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:start}
+.project:last-child{border-bottom:0}
+.project>*{min-width:0}
+.project h2{font:400 clamp(30px,4.4vw,42px)/1.2 var(--display)}
+.meta{color:var(--soft);font-size:15px;margin-top:8px}
+.text p{margin-top:16px}
+.text ul{margin:16px 0 0;padding-left:1.2em}
+.text li{margin-bottom:6px}
+.role{background:var(--label);padding:1px 6px;border-radius:3px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:24px}
+.btn{display:inline-block;padding:10px 18px;border-radius:6px;font:700 16px/1.6 var(--body);text-decoration:none;background:var(--door);color:#fff;border:0;cursor:pointer}
+.btn:hover{background:var(--door-deep)}
+.btn.alt{background:none;color:var(--door);box-shadow:inset 0 0 0 2px var(--door)}
+pre{margin:0;background:var(--door-deep);color:#e9f5f3;padding:20px 22px;border-radius:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#5d8f89 transparent;font:400 13.5px/1.75 var(--mono)}
+pre .c{color:#a9cbc6}
+.stack pre+p,.cap{font-size:15px;color:var(--soft);margin-top:10px}
+
+.bubble{background:#d5e6e3;border-radius:10px;padding:24px}
+.bubble div{background:#fff;border-radius:4px 14px 14px 14px;padding:14px 16px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+
+.game{background:var(--shelf);border-radius:10px;padding:24px}
+.game h3{font-size:20px}
+.score{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center;margin:18px 0;padding:18px 0;border-block:1px solid var(--line)}
+.score b{display:block;font:400 52px/1.1 var(--display)}
+.score span{color:var(--soft);font-size:15px}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.picks button{padding:12px 4px}
+.game output{display:block;min-height:3.5em;margin-bottom:14px}
+.game .again{width:100%}
+[hidden]{display:none!important}
+
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+@media(max-width:800px){
+  body{font-size:16px}
+  .hero{padding:44px 0 40px}
+  .index a{grid-template-columns:1fr auto;gap:2px 14px}
+  .index .when{grid-column:2;grid-row:1}
+  .index a span:not(.when){grid-column:1/-1}
+  .project{grid-template-columns:1fr;padding:52px 0}
+  .bubble,.game{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>아델 마흐디에</h1>
+  <p>창의공학설계 수업에서 파이썬으로 만든 프로젝트를 모았습니다. 팀 프로젝트에서는 텔레그램 알림과 가위바위보 게임을 맡았습니다.</p>
+  <nav aria-label="프로젝트 목록"><ul class="index" id="projects">
+    <li><a href="#k-refriger"><b>K-Refriger</b><span>팀 프로젝트, 텔레그램 알림과 PM</span><span class="when">2026.11</span></a></li>
+    <li><a href="#game-hub"><b>Game Hub</b><span>팀 프로젝트, 가위바위보</span><span class="when">2026.10</span></a></li>
+    <li><a href="#weather"><b>날씨 리포트</b><span>개인 프로젝트</span><span class="when">2026.10</span></a></li>
+    <li><a href="#prime"><b>소수 찾기</b><span>개인 실습</span><span class="when">2026.09</span></a></li>
+  </ul></nav>
+</div></header>
+
+<main class="wrap">
+<section class="project" id="k-refriger">
+  <div class="text">
+    <h2>K-Refriger</h2>
+    <p class="meta">4인 팀 프로젝트. Python, Telegram Bot API, Gemini API, GitHub Actions, Streamlit</p>
+    <p>영수증 사진으로 냉장고 재고를 등록하고, 남은 재료로 레시피를 추천하고, 유통기한이 다가오면 알려 주는 시스템입니다.</p>
+    <p><span class="role">맡은 부분</span> 3일 이내에 유통기한이 끝나는 품목을 찾아 텔레그램으로 보내는 알림을 만들었고, 일정 관리와 발표 준비를 했습니다.</p>
+    <div class="links">
+      <a class="btn" href="k-refriger.html">자세한 소개와 데모</a>
+      <a class="btn alt" href="https://github.com/rlaalsdb07/k_refrigerator">팀 저장소</a>
+    </div>
+  </div>
+  <div>
+    <div class="bubble"><div>🧊 <b>K-Refriger 유통기한 알림</b>
+📅 2026-11-16
+
+⚠️ <b>유통기한 임박 (D-3 이내)</b>
+🔴 <b>우유</b> (1개) — D-1 (2026-11-17)
+🟠 <b>두부</b> (1개) — D-3 (2026-11-19)
+
+🗑 <b>유통기한 지남 (폐기 확인)</b>
+⚫ 대파 (1개) — 만료 2일 지남</div></div>
+    <p class="cap">예시 데이터로 만든 알림 메시지</p>
+  </div>
+</section>
+
+<section class="project" id="game-hub">
+  <div class="text">
+    <h2>Game Hub</h2>
+    <p class="meta">4인 팀 프로젝트. Python, pytest, flake8, GitHub Actions</p>
+    <p>행맨, 숫자 야구, 가위바위보, 틱택토를 한 메뉴에서 고르는 콘솔 게임 모음입니다. branch와 Pull Request로 협업하는 방법을 연습했습니다.</p>
+    <p><span class="role">맡은 부분</span> 컴퓨터와 3판 2선승으로 겨루는 가위바위보입니다.</p>
+    <ul>
+      <li>승패 판정을 <code>decide()</code> 함수로 분리해서 입력 없이도 테스트할 수 있게 했습니다.</li>
+      <li>1, 2, 3이 아닌 값을 입력하면 점수를 바꾸지 않고 다시 묻습니다.</li>
+      <li>이기고, 지고, 비기는 9가지 경우를 모두 테스트합니다.</li>
+    </ul>
+    <div class="links">
+      <a class="btn" href="https://github.com/rlaalsdb07/Creative-Engineering-Design">팀 저장소</a>
+      <a class="btn alt" href="https://github.com/rlaalsdb07/Creative-Engineering-Design/pull/1">내 Pull Request</a>
+    </div>
+  </div>
+  <div class="game">
+    <h3>한 판 해 보세요</h3>
+    <div class="score">
+      <div><b id="me">0</b><span>나</span></div><span>먼저 2승</span><div><b id="com">0</b><span>컴퓨터</span></div>
+    </div>
+    <output id="result" aria-live="polite">가위, 바위, 보 중에서 선택하세요.</output>
+    <div class="picks" id="picks">
+      <button class="btn" type="button" data-p="1">가위</button>
+      <button class="btn" type="button" data-p="2">바위</button>
+      <button class="btn" type="button" data-p="3">보</button>
+    </div>
+    <button class="btn again" type="button" id="again" hidden>다시 하기</button>
+    <p class="cap">파이썬 코드의 판정 규칙을 브라우저로 옮긴 버전입니다.</p>
+  </div>
+</section>
+
+<section class="project" id="weather">
+  <div class="text">
+    <h2>날씨 리포트</h2>
+    <p class="meta">개인 프로젝트. Python, requests, Open-Meteo API</p>
+    <p>지역 이름을 입력하면 위도와 경도를 찾고, 오늘부터 모레까지 오전 6시와 오후 3시의 날씨를 보여 줍니다.</p>
+    <ul>
+      <li>기온, 강수확률, 습도, 풍속과 하루 최저·최고 기온을 출력합니다.</li>
+      <li>숫자로 된 날씨 코드를 맑음, 비, 눈 같은 한글로 바꿉니다.</li>
+      <li>기온에 맞는 옷차림, 우산 알림, 오늘과 내일의 기온 비교를 알려 줍니다.</li>
+      <li>원하면 결과를 JSON 파일로 저장합니다.</li>
+    </ul>
+    <p>다음에는 지역 검색을 고치고 싶습니다. 지금은 <code>서울</code>처럼 짧은 이름을 찾지 못하는 경우가 있어서 <code>Seoul</code>이나 <code>천안시</code>처럼 입력해야 합니다.</p>
+    <div class="links"><a class="btn" href="https://github.com/MHDIIH/weather-report">저장소</a></div>
+  </div>
+  <div class="stack">
+<pre tabindex="0"><span class="c"># 실행</span>
+git clone https://github.com/MHDIIH/weather-report.git
+cd weather-report
+pip install requests
+python weather_report.py
+
+<span class="c"># 강수 알림</span>
+if rain_probability &gt;= 50:
+    print("⚠️ 비가 올 가능성이 높습니다.")
+    print("☂️ 우산을 준비하세요!")</pre>
+  </div>
+</section>
+
+<section class="project" id="prime">
+  <div class="text">
+    <h2>소수 찾기</h2>
+    <p class="meta">개인 실습. Python</p>
+    <p>1부터 100 사이의 소수를 출력하는 첫 실습입니다. 모든 수로 나눠 보지 않고 제곱근까지만 확인합니다. 어떤 수가 나누어떨어지면 약수 중 하나는 반드시 제곱근 이하이기 때문입니다.</p>
+    <div class="links"><a class="btn" href="https://github.com/MHDIIH/Creative_Engineering">저장소</a></div>
+  </div>
+<pre tabindex="0">for i in range(2, int(math.sqrt(num)) + 1):
+    if num % i == 0:
+        is_prime = False
+        break
+
+<span class="c"># 출력
+# 2 3 5 7 11 13 17 19 23 29 31 37 41
+# 43 47 53 59 61 67 71 73 79 83 89 97</span></pre>
+</section>
+</main>
+
+<footer><div class="wrap">아델 마흐디에, 2026. <a href="https://github.com/MHDIIH">github.com/MHDIIH</a></div></footer>
+
+<script>
+// games/rps.py의 decide()와 같은 규칙: 1 가위, 2 바위, 3 보
+const NAMES = {1:"가위", 2:"바위", 3:"보"};
+const $ = id => document.getElementById(id);
+let me = 0, com = 0;
+function decide(p, c){
+  if (p === c) return "draw";
+  return (p === "1" && c === "3") || (p === "2" && c === "1") || (p === "3" && c === "2") ? "win" : "lose";
+}
+function show(text){
+  $("me").textContent = me; $("com").textContent = com; $("result").textContent = text;
+  const over = me === 2 || com === 2;
+  $("picks").hidden = over; $("again").hidden = !over;
+}
+$("picks").addEventListener("click", e => {
+  const p = e.target.dataset.p;
+  if (!p) return;
+  const c = String(1 + Math.floor(Math.random() * 3)), r = decide(p, c);
+  if (r === "win") me++;
+  if (r === "lose") com++;
+  let text = `나: ${NAMES[p]}, 컴퓨터: ${NAMES[c]}. ` +
+    {win:"당신이 이겼습니다!", lose:"컴퓨터가 이겼습니다!", draw:"비겼습니다."}[r];
+  if (me === 2) text += " 게임에서 승리했습니다!";
+  if (com === 2) text += " 게임에서 패배했습니다!";
+  show(text);
+  if (me === 2 || com === 2) $("again").focus();
+});
+$("again").addEventListener("click", () => {
+  me = com = 0;
+  show("가위, 바위, 보 중에서 선택하세요.");
+  $("picks").firstElementChild.focus();
+});
+</script>
+</body>
+</html>
